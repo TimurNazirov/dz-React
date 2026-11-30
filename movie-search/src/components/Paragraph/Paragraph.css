@@ -1,6 +1,9 @@
 .paragraph {
+  height: 48px;
+  max-width: 588px;
   font-family: "Poppins", sans-serif;
   font-size: 16px;
   line-height: 24px;
   color: #8e95a9;
+  margin-bottom: 24px;
 }
