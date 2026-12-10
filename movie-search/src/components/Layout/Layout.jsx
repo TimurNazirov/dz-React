@@ -1,27 +1,35 @@
-import "./Layout.css";
+import styles from "./Layout.module.css";
+import cn from "classnames";
 
 function Layout({ children }) {
   return (
-    <div className="layout">
-      <header className="header">
+    <div className={styles["layout"]}>
+      <header className={styles["header"]}>
         <a href="#">
-          <img src="/Vector.svg" alt="Закладка" className="bookmark" />
+          <img
+            src="/Vector.svg"
+            alt="Закладка"
+            className={styles["bookmark"]}
+          />
         </a>
-        <nav className="navigation">
-          <ul className="nav-list">
+        <nav className={styles["navigation"]}>
+          <ul className={styles["nav-list"]}>
             <li>
-              <a href="#" className="search-movie nav-link">
+              <a
+                href="#"
+                className={cn(styles["search-movie"], styles["nav-link"])}
+              >
                 Поиск фильмов
               </a>
             </li>
 
             <li>
-              <a href="#" className="nav-link">
+              <a href="#" className={styles["nav-link"]}>
                 Мои фильмы{" "}
               </a>
             </li>
             <li>
-              <button className="login nav-link">
+              <button className={cn(styles["login"], styles["nav-link"])}>
                 Войти
                 <img src="/Login.svg" alt="" />
               </button>
@@ -29,7 +37,7 @@ function Layout({ children }) {
           </ul>
         </nav>
       </header>
-      <main className="main">{children}</main>
+      <main className={styles["main"]}>{children}</main>
     </div>
   );
 }

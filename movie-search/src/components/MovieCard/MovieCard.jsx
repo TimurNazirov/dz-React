@@ -1,18 +1,21 @@
-import "./MovieCard.css";
+import styles from "./MovieCard.module.css";
+import cn from "classnames";
 
 function MovieCard({ title, poster, rating, isFavorite }) {
   return (
-    <div className="moviecard">
-      <div className="poster-wrapper">
+    <div className={styles["moviecard"]}>
+      <div className={styles["poster-wrapper"]}>
         <img src={poster} alt={title} />
-        <div className="rating">
+        <div className={styles["rating"]}>
           <img src="/star.svg" alt="logo-star" />
           {rating}
         </div>
       </div>
-      <h3 className="title">{title}</h3>
+      <h3 className={styles["title"]}>{title}</h3>
       <button
-        className={`favorite-button ${isFavorite ? "active" : ""}`}
+        className={cn(styles["favorite-button"], {
+          [styles["active"]]: isFavorite,
+        })}
         type="button"
       >
         <img src={isFavorite ? "/bookmark.svg" : "/like.svg"} alt="" />

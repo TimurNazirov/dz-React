@@ -3,17 +3,4 @@ body {
   font-family: "Poppins";
 }
 
-.container {
-  margin: 0;
-}
 
-.search-form {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-}
-
-.search-form .input-wrapper {
-  width: 384px;
-}

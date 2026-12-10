@@ -5,6 +5,7 @@ import Layout from "./components/Layout/Layout";
 import Input from "./components/Input/Input";
 import MovieList from "./components/MovieList/MovieList";
 import { useState } from "react";
+import styles from "./App.module.css";
 
 const INITIAL_MOVIE = [
   {
@@ -78,13 +79,13 @@ function App() {
 
   return (
     <Layout>
-      <div className="container">
+      <div className={styles["container"]}>
         <Heading>Поиск</Heading>
         <Paragraph>
           Введите название фильма, сериала или мультфильма для поиска и
           добавления в избранное.
         </Paragraph>
-        <form className="search-form" onSubmit={formData}>
+        <form className={styles["search-form"]} onSubmit={formData}>
           <Input
             placeholder="Введите название"
             icon={"/icon-search.svg"}
@@ -92,6 +93,7 @@ function App() {
             onChange={(e) => {
               setValue(e.target.value);
             }}
+            className={styles["search-input"]}
           ></Input>
           <Button>Искать</Button>
         </form>

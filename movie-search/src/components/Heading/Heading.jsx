@@ -1,6 +1,6 @@
-import "./Heading.css";
+import styles from "./Heading.module.css";
 
 function Heading({ children }) {
-  return <h1 className="heading">{children}</h1>;
+  return <h1 className={styles["heading"]}>{children}</h1>;
 }
 export default Heading;
