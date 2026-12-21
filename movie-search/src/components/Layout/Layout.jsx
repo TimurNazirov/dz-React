@@ -1,7 +1,7 @@
 import styles from "./Layout.module.css";
 import cn from "classnames";
 
-function Layout({ children }) {
+function Layout({ children, user, onLogout }) {
   return (
     <div className={styles["layout"]}>
       <header className={styles["header"]}>
@@ -28,11 +28,31 @@ function Layout({ children }) {
                 Мои фильмы{" "}
               </a>
             </li>
+
+            {user && (
+              <li>
+                <a href="#" className={styles["nav-link"]}>
+                  {user.name}
+                  <img src="/user.svg" alt="" />
+                </a>
+              </li>
+            )}
+
             <li>
-              <button className={cn(styles["login"], styles["nav-link"])}>
-                Войти
-                <img src="/Login.svg" alt="" />
-              </button>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className={cn(styles["login"], styles["nav-link"])}
+                >
+                  Выйти
+                </button>
+              ) : (
+                <button className={cn(styles["login"], styles["nav-link"])}>
+                  Войти
+                  <img src="/Login.svg" alt="" />
+                </button>
+              )}
             </li>
           </ul>
         </nav>

@@ -4,8 +4,9 @@ import Button from "./components/Button/Button";
 import Layout from "./components/Layout/Layout";
 import Input from "./components/Input/Input";
 import MovieList from "./components/MovieList/MovieList";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./App.module.css";
+import LoginForm from "./components/LoginForm/LoginForm";
 
 const INITIAL_MOVIE = [
   {
@@ -77,8 +78,44 @@ function App() {
     setValue("");
   };
 
+  const [profiles, setProfiles] = useState(() => {
+    try {
+      const rawData = localStorage.getItem("profiles");
+      const data = JSON.parse(rawData);
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("profiles", JSON.stringify(profiles));
+  }, [profiles]);
+
+  const currentUser = profiles.find((p) => p.isLogined);
+
+  const handleLogout = () => {
+    setProfiles((prev) => {
+      return prev.map((profile) => ({ ...profile, isLogined: false }));
+    });
+  };
+
+  const handleLogin = (name) => {
+    setProfiles((prev) => {
+      const isExists = prev.some((p) => p.name === name);
+      if (isExists) {
+        return prev.map((p) => ({ ...p, isLogined: p.name === name }));
+      } else {
+        return [
+          ...prev.map((p) => ({ ...p, isLogined: false })),
+          { name, isLogined: true },
+        ];
+      }
+    });
+  };
+
   return (
-    <Layout>
+    <Layout user={currentUser} onLogout={handleLogout}>
       <div className={styles["container"]}>
         <Heading>Поиск</Heading>
         <Paragraph>
@@ -98,6 +135,7 @@ function App() {
           <Button>Искать</Button>
         </form>
         <MovieList movies={movies} />
+        <LoginForm onLogin={handleLogin}></LoginForm>
       </div>
     </Layout>
   );
